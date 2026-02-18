@@ -2,13 +2,6 @@ name: mexicox_test_api
 version: 1.0.0
 
 patches:
-
   openedx-lms-common-settings: |
     if "mexicox_test_api.apps.MexicoxTestApiConfig" not in INSTALLED_APPS:
         INSTALLED_APPS.append("mexicox_test_api.apps.MexicoxTestApiConfig")
-
-  openedx-lms-urls: |
-    from django.urls import include, path
-    urlpatterns += [
-        path("", include("mexicox_test_api.urls")),
-    ]

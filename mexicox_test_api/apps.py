@@ -1,6 +1,13 @@
-from django.apps import AppConfig
+from openedx.core.djangoapps.plugins import PluginConfig
 
-
-class MexicoxTestApiConfig(AppConfig):
+class MexicoxTestApiConfig(PluginConfig):
     name = "mexicox_test_api"
-    verbose_name = "MexicoX Test API"
+
+    plugin_app = {
+        "url_config": {
+            "lms.djangoapp": {
+                "namespace": "mexicox_test_api",
+                "relative_path": "urls",
+            }
+        }
+    }
